@@ -13,3 +13,10 @@ Read README.md and CONTRIBUTING.md before changes.
 - Live startup verification uses start-codex-pwa, including real send/resume and
   queue checks in its registered isolated chat. Never substitute a working chat.
 - Preserve upstream license notices. Do not publish private Git history.
+
+## Working across Desktop and CLI-only mode
+
+- Use the [system design](docs/HLD.md) and [implementation guide](docs/LLD.md) to locate the owning layer. Confirm behavior on this branch before editing.
+- For protocol or queue changes, use Astra 6.3 when available to trace the browser action through HTTP, the host adapter, event updates and reload. Check who owns the turn and which acknowledgements are durable. Cover disconnects and duplicate events.
+- Split independent synthetic tests by mode. Keep one owner for shared schemas and check both consumers after integration. Never let concurrent agents share a live test chat or restart a running service without coordination.
+- Separate offline evidence from live readiness. Editing these contributor instructions does not change the runtime model, provider, user configuration or account routing.

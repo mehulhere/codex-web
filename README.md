@@ -51,6 +51,8 @@ multi-account tool is required for ordinary chat access.
 
 ## How it works
 
+[High-level design](docs/HLD.md) · [Low-level design](docs/LLD.md)
+
 ```text
 Phone or browser
       |
