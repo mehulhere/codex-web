@@ -1,5 +1,7 @@
 # Agent guidance
 
+Use only Astra 6.3 (`gpt-6.3-astra`) for every delegated task, including routine checks, builds and tests. If Astra 6.3 is unavailable, keep the work in the main agent. Do not substitute another model.
+
 Codex Web is the public source for the Codex Mobile PWA, derived from Farfield.
 Read README.md and CONTRIBUTING.md before changes.
 
@@ -17,6 +19,6 @@ Read README.md and CONTRIBUTING.md before changes.
 ## Working across Desktop and CLI-only mode
 
 - Use the [system design](docs/HLD.md) and [implementation guide](docs/LLD.md) to locate the owning layer. Confirm behavior on this branch before editing.
-- For protocol or queue changes, use Astra 6.3 when available to trace the browser action through HTTP, the host adapter, event updates and reload. Check who owns the turn and which acknowledgements are durable. Cover disconnects and duplicate events.
+- For protocol or queue changes, trace the browser action through HTTP, the host adapter, event updates and reload. Check who owns the turn and which acknowledgements are durable. Cover disconnects and duplicate events.
 - Split independent synthetic tests by mode. Keep one owner for shared schemas and check both consumers after integration. Never let concurrent agents share a live test chat or restart a running service without coordination.
 - Separate offline evidence from live readiness. Editing these contributor instructions does not change the runtime model, provider, user configuration or account routing.
